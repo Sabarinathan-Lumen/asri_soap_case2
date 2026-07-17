@@ -1,4 +1,4 @@
-# Update Project and Resource Automation - Production Ready
+# asri_soap_case2
 
 Enterprise-grade automation for updating projects and resources via SOAP services.
 
@@ -14,8 +14,8 @@ This production-ready application automates two critical SOAP operations:
 The application follows a modular, service-oriented architecture:
 
 ```
-UpdateResourse/
-├── config.ini              # Configuration file (credentials, endpoints)
+asri_soap_case2/
+├── config.ini.example      # Template config (copy to config.ini)
 ├── config.py               # Configuration loader
 ├── start_update.py         # Main entry point
 ├── services/               # Service layer
@@ -48,7 +48,14 @@ For database connectivity, Oracle Instant Client is required:
 
 ## Configuration
 
-All configuration is centralized in `config.ini`:
+All configuration is centralized in `config.ini`, which is **not** committed to the repository. Copy the template and fill in your values:
+
+```bash
+copy config.ini.example config.ini
+```
+
+> **Security note:** `config.ini`, `token_cache.json`, `logs/`, and `legacy/` are excluded via `.gitignore` because they contain live credentials and tokens. Never commit them.
+
 
 ### Authentication
 - Login service credentials for token generation

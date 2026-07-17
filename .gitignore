@@ -13,9 +13,3 @@ token_cache.json
 # Logs (may contain tokens)
 logs/
 *.log
-
-# Legacy code contains hardcoded credentials
-legacy/
-
-# Sample request contains a password
-docs/sample_request.xml

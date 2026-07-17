@@ -1,0 +1,66 @@
+--updateProject
+--wsdl  "http://amd-odoprod.level3.com/aff/ProjectStoreSvc?wsdl"
+
+Sample XML
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:proj="http://amdocs.com/oss/aff/schema/projectStoreElements" xmlns:proj1="http://amdocs.com/oss/aff/schema/project" xmlns:char="http://amdocs.com/oss/aff/schema/characteristicsContainer">
+   <soapenv:Header>
+      <wsse:Security soapenv:mustUnderstand="1" xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+         <wsse:UsernameToken wsu:Id="UsernameToken-BD99AD588E6EB4233B14266748518672">
+            <wsse:Username>AFFSuper</wsse:Username>
+            <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">
+			your-wsse-password
+			</wsse:Password>
+         </wsse:UsernameToken>
+      </wsse:Security>
+   </soapenv:Header>
+   <soapenv:Body>
+      <proj:updateProject>
+         <proj:updateProjectRequest>
+            <proj:project>
+               <!--Optional:-->
+               <proj1:ID>Project9548015</proj1:ID>
+               <!--Optional:-->
+               <proj1:action>Provide</proj1:action>
+               <proj1:characteristics>
+                  <!--Zero or more repetitions:-->
+                  <char:Characteristics>
+                     <char:name>LastCompleteNotification</char:name>
+                     <!--Optional:-->
+                     <char:value>Y</char:value>
+                  </char:Characteristics>
+               </proj1:characteristics>
+            </proj:project>
+         </proj:updateProjectRequest>
+      </proj:updateProject>
+   </soapenv:Body>
+</soapenv:Envelope>
+
+---------------------------------------------------------------
+
+---Update inventory Status in ANN:-
+
+http://amd-armprod.level3.com:80/arm-odo-webservice/services/ODOServices.wsdl
+
+
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+   <SOAP-ENV:Header xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
+      <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wsswssecurity-secext-1.0.xsd">
+         <wsse:UsernameToken xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wsswssecurity-utility-1.0.xsd">
+            <wsse:Username>l3svc.AFFSuper</wsse:Username>
+            <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wssusername-token-profile-1.0#PasswordText">PFVFTT5LPTxrZXk+LnN5c3RlbS5lbnYuZW5jcnlwdGlvbi4wO0M9MTcxMTczOTQxOTYxNjtNPVpmY0ppeG5aa2ZRVE9DU0wzOGJPVllOT3NGVzdEezR7dW1WRzlDak83SmFON3FDaUQ1dVZ7NWdGd0FpMFBlWUkwOzwvVUVNPg==</wsse:Password>
+         </wsse:UsernameToken>
+      </wsse:Security>
+      <ns:requestHeader xmlns:ns="http://oss.amdocs.com/commonheader/1">
+         <ns:securityToken>a5b021a293f8a4e7e37d150a9a8dc3b65a366d09d239c03bdfeb7de07b837bbf</ns:securityToken>
+      </ns:requestHeader>
+   </SOAP-ENV:Header>
+   <soap:Body>
+      <updateResourceByProjectRequest xmlns="http://com/amdocs/level3/arm/odo/webservices/type">
+         <request>
+            <parentProjectName>1359201</parentProjectName>
+            <serviceOrderId>4243865</serviceOrderId>
+            <orderAction>CREATE</orderAction>
+         </request>
+      </updateResourceByProjectRequest>
+   </soap:Body>
+</soap:Envelope>

@@ -1,0 +1,26 @@
+[LOGIN]
+LOGIN_WSDL=http://amd-odoprod.level3.com:80/dop/security/LoginService?wsdl
+LOGIN_USER=your-login-user
+LOGIN_PASS=your-login-password
+
+[PROJECT]
+PROJECT_WSDL=http://amd-odoprod.level3.com/aff/ProjectStoreSvc?wsdl
+PROJECT_WSSE_USER=AFFSuper
+
+[RESOURCE]
+RESOURCE_WSDL=http://amd-armprod.level3.com:80/arm-odo-webservice/services/ODOServices.wsdl
+RESOURCE_WSSE_USER=l3svc.AFFSuper
+# Static service account identifier provisioned by ARM ODO administrators
+RESOURCE_ID=your-resource-id
+
+[DATABASE]
+USERNAME=your-db-user
+PASSWORD=your-db-password
+HOSTNAME=your-db-host
+PORT=1521
+SERVICE_NAME=your-service-name
+
+[APP]
+TOKEN_CACHE_FILE=token_cache.json
+TOKEN_VALIDITY_HOURS=72
+LOG_LEVEL=INFO
